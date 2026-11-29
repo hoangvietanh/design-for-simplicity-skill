@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>design-for-simplicity-skill</title>
-<meta name="description" content="Skill cho Claude Code và Antigravity: nhắc AI chọn cách làm đơn giản nhất khi viết code, thiết kế giao diện và review.">
+<meta name="description" content="A skill for Claude Code and Antigravity that steers AI toward the simplest approach when it writes code, designs interfaces and reviews.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -148,83 +148,83 @@
   </header>
 
   <main>
-    <h1><span>Ít lớp hơn cho code.</span><br><span>Ít bước hơn cho người dùng.</span></h1>
-    <p class="lead">Một skill cho Claude Code và Antigravity. Nó nhắc AI chọn cách làm đơn giản nhất khi viết code, thiết kế giao diện và review.</p>
+    <h1><span>Fewer layers in code.</span><br><span>Fewer steps for users.</span></h1>
+    <p class="lead">A skill for Claude Code and Antigravity. It steers AI toward the simplest approach when it writes code, designs interfaces and reviews.</p>
 
     <figure class="demo" id="demo" style="margin:0">
-      <div class="demo-head"><span>users.py</span><span class="count" id="count">14 dòng</span></div>
+      <div class="demo-head"><span>users.py</span><span class="count" id="count">14 lines</span></div>
       <div class="code"><div class="lines" aria-hidden="true"><span class="line cut">class UserRepositoryInterface(ABC):</span><span class="line cut">    @abstractmethod</span><span class="line cut">    def get(self, user_id): ...</span><span class="line cut"> </span><span class="line cut">class UserRepository(UserRepositoryInterface):</span><span class="line cut">    def __init__(self, db): self.db = db</span><span class="line cut">    def get(self, user_id): return self.db.query(User).get(user_id)</span><span class="line cut"> </span><span class="line cut">class UserService:</span><span class="line cut">    def __init__(self, repo): self.repo = repo</span><span class="line cut">    def get_user(self, user_id): return self.repo.get(user_id)</span><span class="line cut"> </span><span class="line cut">class UserServiceFactory:</span><span class="line cut">    def create(db): return UserService(UserRepository(db))</span><span class="line keep">def get_user(db, user_id):</span><span class="line keep">    return db.query(User).get(user_id)</span></div></div>
       <figcaption class="demo-foot">
-        <p class="caption" id="caption">Cùng một việc: lấy một user từ database. Đây là bản AI hay viết.</p>
-        <button type="button" id="toggle" aria-controls="demo">Rút gọn</button>
+        <p class="caption" id="caption">One job: fetch a user from the database. This is what AI tends to write.</p>
+        <button type="button" id="toggle" aria-controls="demo">Simplify</button>
       </figcaption>
     </figure>
 
     <section id="install">
-      <h2>Cài đặt</h2>
-      <p>Mở terminal và chạy lần lượt các lệnh dưới đây. Chọn đúng máy và công cụ của bạn, lệnh sẽ tự đổi theo.</p>
+      <h2>Install</h2>
+      <p>Open a terminal and run these commands in order. Pick your system and tool, and the commands update to match.</p>
       <div class="pickers">
         <fieldset class="tools">
-          <legend class="label">Máy của bạn</legend>
+          <legend class="label">Your system</legend>
           <label><input type="radio" name="os" value="win"> Windows</label>
           <label><input type="radio" name="os" value="mac" checked> macOS</label>
           <label><input type="radio" name="os" value="linux"> Linux</label>
         </fieldset>
         <fieldset class="tools">
-          <legend class="label">Công cụ</legend>
+          <legend class="label">Tool</legend>
           <label><input type="radio" name="tool" value="claude" checked> Claude Code</label>
           <label><input type="radio" name="tool" value="antigravity"> Antigravity</label>
         </fieldset>
       </div>
       <ol class="steps">
         <li>
-          <h3>Kiểm tra đã có git chưa</h3>
-          <p>Nếu thấy dòng kiểu <code class="inline">git version 2.47.0</code> là máy đã có git, bỏ qua bước 2.</p>
-          <div class="cmd"><code>git --version</code><button type="button" class="copy">Chép lệnh</button></div>
+          <h3>Check whether you have git</h3>
+          <p>If you see something like <code class="inline">git version 2.47.0</code>, git is already installed. Skip step 2.</p>
+          <div class="cmd"><code>git --version</code><button type="button" class="copy">Copy</button></div>
         </li>
         <li>
-          <h3>Chưa có thì cài git</h3>
+          <h3>Install git if it is missing</h3>
           <p id="git-note"></p>
-          <div class="cmd"><code id="git-cmd"></code><button type="button" class="copy">Chép lệnh</button></div>
-          <p class="hint">Cài xong, đóng terminal và mở lại, rồi chạy lại lệnh ở bước 1 để chắc chắn. Không cài được bằng lệnh? Tải bộ cài ở <a href="https://git-scm.com/downloads">git-scm.com</a>.</p>
+          <div class="cmd"><code id="git-cmd"></code><button type="button" class="copy">Copy</button></div>
+          <p class="hint">When it finishes, close and reopen the terminal, then run step 1 again to confirm. If the command does not work, download the installer from <a href="https://git-scm.com/downloads">git-scm.com</a>.</p>
         </li>
         <li>
-          <h3>Cài skill</h3>
-          <p>Lần sau mở công cụ, skill đã sẵn sàng.</p>
-          <div class="cmd"><code id="cmd"></code><button type="button" class="copy">Chép lệnh</button></div>
-          <p class="hint">Chỉ muốn dùng trong một dự án? Clone vào <code class="inline">.claude/skills/</code> hoặc <code class="inline">.agent/skills/</code> của dự án đó. Cập nhật bằng <code class="inline">git pull</code> trong thư mục skill.</p>
+          <h3>Install the skill</h3>
+          <p>The next time you open your tool, the skill is ready.</p>
+          <div class="cmd"><code id="cmd"></code><button type="button" class="copy">Copy</button></div>
+          <p class="hint">Want it in one project only? Clone into that project's <code class="inline">.claude/skills/</code> or <code class="inline">.agent/skills/</code> instead. To update, run <code class="inline">git pull</code> in the skill folder.</p>
         </li>
       </ol>
     </section>
 
     <section>
-      <h2>Năm nguyên tắc</h2>
-      <p>Lấy từ bài nói <i>Designing for simplicity</i> của John Maeda.</p>
+      <h2>Five principles</h2>
+      <p>Adapted from John Maeda's talk <i>Designing for simplicity</i>.</p>
       <dl class="principles">
         <dt>Cookie vs. Laundry</dt>
-        <dd>Thêm giá trị, bớt việc phải làm. Ít trường nhập, mặc định hợp lý, cho hoàn tác thay vì hỏi "Bạn có chắc không?".</dd>
+        <dd>More value, less toil. Fewer fields, sensible defaults, and undo instead of "Are you sure?".</dd>
         <dt>Climb down the tree</dt>
-        <dd>Giữ kiến trúc phẳng. Chưa có hai chỗ dùng thật thì chưa cần interface, factory hay lớp bọc.</dd>
+        <dd>Keep the architecture flat. No interface, factory or wrapper until there are two real uses for it.</dd>
         <dt>Clarity over density</dt>
-        <dd>Nhỏ gọn chưa chắc đã dễ hiểu. Việc quan trọng phải thấy ngay, không giấu trong menu lồng nhau.</dd>
+        <dd>Small is not the same as simple. Important actions stay visible, not buried in nested menus.</dd>
         <dt>Substance over flash</dt>
-        <dd>Làm đúng trước, làm đẹp sau. Lo trạng thái trống, đang tải và lỗi trước khi thêm hiệu ứng.</dd>
+        <dd>Make it work before making it pretty. Handle empty, loading and error states before adding effects.</dd>
         <dt>Delightful &amp; human</dt>
-        <dd>Tối giản nhưng không lạnh lùng. Thông báo nói rõ chuyện gì đã xảy ra và nên làm gì tiếp.</dd>
+        <dd>Minimal, not cold. Messages say what happened and what to do next.</dd>
       </dl>
     </section>
 
     <section>
-      <h2>Dùng thế nào</h2>
+      <h2>How to use it</h2>
       <ul class="usage">
-        <li>Không cần gọi. Skill tự bật khi AI viết code, thiết kế giao diện, hoặc khi bạn bảo nó làm gọn.</li>
-        <li>Muốn gọi thẳng, gõ <code class="inline">/design-for-simplicity-skill</code>.</li>
-        <li>Nhờ review: skill chấm từng nguyên tắc trên thang 10 và liệt kê chỗ nên cắt, chỗ lợi nhất xếp đầu.</li>
+        <li>No need to call it. The skill turns on when AI writes code or designs interfaces, or when you ask it to simplify.</li>
+        <li>To call it directly, type <code class="inline">/design-for-simplicity-skill</code>.</li>
+        <li>Ask for a review: the skill scores each principle for a total out of 10 and lists what to cut, biggest win first.</li>
       </ul>
     </section>
   </main>
 
-  <footer>Mã nguồn mở, giấy phép MIT. Mã nguồn và góp ý ở <a href="https://github.com/hoangvietanh/design-for-simplicity-skill">GitHub</a>.</footer>
+  <footer>Open source under the MIT license. Code and feedback on <a href="https://github.com/hoangvietanh/design-for-simplicity-skill">GitHub</a>.</footer>
 </div>
 
 <script>
@@ -242,11 +242,11 @@
     demo.classList.remove("gone");
     void demo.offsetHeight;
     demo.classList.toggle("short", short);
-    count.textContent = short ? "2 dòng" : "14 dòng";
+    count.textContent = short ? "2 lines" : "14 lines";
     caption.textContent = short
-      ? "Cùng kết quả, bớt 12 dòng. Đây là bản skill dạy AI viết."
-      : "Cùng một việc: lấy một user từ database. Đây là bản AI hay viết.";
-    toggle.textContent = short ? "Xem bản AI hay viết" : "Rút gọn";
+      ? "Same result, 12 fewer lines. This is what the skill teaches AI to write."
+      : "One job: fetch a user from the database. This is what AI tends to write.";
+    toggle.textContent = short ? "Show the AI version" : "Simplify";
     if (short && reduced) demo.classList.add("gone");
   }
   toggle.addEventListener("click", () => setShort(!demo.classList.contains("short")));
@@ -257,9 +257,9 @@
   const repo = "https://github.com/hoangvietanh/design-for-simplicity-skill";
   const name = "design-for-simplicity-skill";
   const gitInstall = {
-    win: ["winget install --id Git.Git -e --source winget", "Windows 10 và 11 có sẵn winget. Lệnh này tải và cài bản git chính thức."],
-    mac: ["xcode-select --install", "Một hộp thoại sẽ hiện ra, bấm Install. Bộ công cụ này của Apple có kèm git."],
-    linux: ["sudo apt install git", "Dùng cho Ubuntu và Debian. Fedora thì chạy sudo dnf install git."],
+    win: ["winget install --id Git.Git -e --source winget", "Windows 10 and 11 come with winget. This downloads and installs the official git."],
+    mac: ["xcode-select --install", "A dialog opens. Click Install. Apple's command line tools include git."],
+    linux: ["sudo apt install git", "For Ubuntu and Debian. On Fedora, run sudo dnf install git."],
   };
   const skillDir = {
     claude: { win: String.raw`$HOME\.claude\skills`, unix: "~/.claude/skills" },
@@ -286,11 +286,11 @@
     const text = btn.previousElementSibling.textContent;
     try {
       await navigator.clipboard.writeText(text);
-      btn.textContent = "Đã chép";
+      btn.textContent = "Copied";
     } catch {
-      btn.textContent = "Hãy bôi đen để chép";
+      btn.textContent = "Select the text to copy";
     }
-    setTimeout(() => (btn.textContent = "Chép lệnh"), 1800);
+    setTimeout(() => (btn.textContent = "Copy"), 1800);
   }));
 </script>
 </body>
