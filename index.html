@@ -4,177 +4,244 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>design-for-simplicity-skill</title>
-<meta name="description" content="Skill cho Claude Code và Antigravity: áp dụng 5 nguyên tắc giản đơn lấy cảm hứng từ John Maeda khi viết code, thiết kế UI và review.">
+<meta name="description" content="Skill cho Claude Code và Antigravity: nhắc AI chọn cách làm đơn giản nhất khi viết code, thiết kế giao diện và review.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #fbf8f3;
-    --ink: #1f1d1a;
-    --muted: #6b655c;
-    --line: #e6dfd3;
-    --card: #ffffff;
-    --accent: #c2562b;
-    --code-bg: #1f1d1a;
-    --code-ink: #f3ede4;
+    --paper: #f6f7f4;
+    --ink: #17222f;
+    --soft: #4d5866;
+    --gray41: #969696;
+    --cobalt: #2442c9;
+    --rule: #d7dce1;
+    --panel: #ffffff;
+    --sans: "Be Vietnam Pro", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #171512;
-      --ink: #eee8de;
-      --muted: #a39b8f;
-      --line: #2f2b25;
-      --card: #1f1c18;
-      --accent: #e8794a;
-      --code-bg: #0e0d0b;
-      --code-ink: #eee8de;
+      --paper: #10151c;
+      --ink: #e4e8ee;
+      --soft: #a3adba;
+      --cobalt: #8198ff;
+      --rule: #2a323d;
+      --panel: #171e27;
     }
   }
+
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 400 17px/1.6 var(--sans);
   }
-  main { max-width: 760px; margin: 0 auto; padding: 64px 24px 48px; }
-  h1 { font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.1; margin: 0 0 16px; letter-spacing: -0.02em; }
-  h2 { font-size: 1.35rem; margin: 56px 0 16px; }
-  h3 { font-size: 1.05rem; margin: 0 0 6px; }
-  p { margin: 0 0 14px; }
-  a { color: var(--accent); }
-  .eyebrow { color: var(--accent); font-weight: 600; font-size: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 12px; }
-  .lead { font-size: 1.2rem; color: var(--muted); max-width: 40ch; }
-  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
-  .btn {
-    display: inline-block; padding: 10px 18px; border-radius: 8px;
-    font-weight: 600; text-decoration: none; border: 1px solid var(--line);
-    color: var(--ink); background: var(--card);
-  }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  a { color: var(--cobalt); text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 2px; }
 
-  .principles { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: p; }
-  .principles li {
-    counter-increment: p; position: relative;
-    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-    padding: 18px 20px 18px 64px;
-  }
-  .principles li::before {
-    content: counter(p); position: absolute; left: 20px; top: 18px;
-    width: 28px; height: 28px; border-radius: 50%;
-    background: var(--accent); color: #fff; font-weight: 700; font-size: 0.9rem;
-    display: grid; place-items: center;
-  }
-  .principles p { color: var(--muted); margin: 0; }
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 24px; }
 
-  .tabs { display: flex; gap: 4px; margin-bottom: -1px; }
-  .tabs button {
-    font: inherit; font-size: 0.95rem; padding: 8px 14px; cursor: pointer;
-    border: 1px solid var(--line); border-bottom: none; border-radius: 8px 8px 0 0;
-    background: transparent; color: var(--muted);
+  .top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-top: 28px; font-weight: 500; font-size: 0.94rem;
   }
-  .tabs button[aria-selected="true"] { background: var(--code-bg); color: var(--code-ink); border-color: var(--code-bg); }
+  .top .name { font-weight: 700; }
+
+  h1 {
+    font-weight: 800; font-size: clamp(2.2rem, 6.6vw, 3.1rem);
+    line-height: 1.04; letter-spacing: -0.03em;
+    margin: 72px 0 20px;
+  }
+  @media (min-width: 640px) {
+    h1 span { white-space: nowrap; }
+  }
+  .lead { font-size: 1.18rem; color: var(--soft); max-width: 36em; margin: 0 0 40px; }
+
+  /* Demo: the one bold element on the page */
+  .demo { border: 1px solid var(--rule); background: var(--panel); border-radius: 6px; }
+  .demo-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 10px 16px; border-bottom: 1px solid var(--rule);
+    font: 400 0.82rem var(--mono); color: var(--soft);
+  }
+  .count { font-variant-numeric: tabular-nums; }
+  .code { overflow-x: auto; padding: 14px 0; }
+  .lines { display: inline-block; min-width: 100%; padding: 0 16px; font: 400 0.9rem/1.7 var(--mono); }
+  .line {
+    display: block; white-space: pre; height: 1.7em; overflow: hidden;
+    transition: color .3s ease, opacity .35s ease .5s, height .5s ease .5s;
+  }
+  .keep { height: 0; opacity: 0; color: var(--cobalt); font-weight: 600; transition-delay: 0s, 1s, 1s; }
+  .demo.short .cut { color: var(--gray41); text-decoration: line-through; height: 0; opacity: 0; }
+  .demo.short .keep { height: 1.7em; opacity: 1; }
+  .demo.gone .cut { display: none; }
+
+  .demo-foot {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 12px 16px; border-top: 1px solid var(--rule);
+  }
+  .caption { margin: 0; color: var(--soft); font-size: 0.95rem; max-width: 34em; }
+  button {
+    font: 500 0.92rem var(--sans); color: var(--ink); cursor: pointer;
+    background: transparent; border: 1px solid var(--ink); border-radius: 4px; padding: 7px 14px;
+  }
+  button:hover { background: var(--ink); color: var(--paper); }
+
+  h2 { font-weight: 700; font-size: 1.5rem; letter-spacing: -0.015em; margin: 88px 0 12px; }
+  section > p { max-width: 36em; }
+
+  /* Install */
+  .tools { display: flex; flex-wrap: wrap; gap: 4px 20px; border: 0; padding: 0; margin: 20px 0 12px; }
+  .tools legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tools label { cursor: pointer; display: flex; gap: 8px; align-items: center; font-weight: 500; }
+  .tools input { accent-color: var(--cobalt); width: 16px; height: 16px; margin: 0; }
   .cmd {
     display: flex; align-items: center; gap: 12px;
-    background: var(--code-bg); color: var(--code-ink);
-    border-radius: 0 10px 10px 10px; padding: 12px 12px 12px 18px;
+    background: var(--ink); color: var(--paper); border-radius: 6px; padding: 10px 10px 10px 18px;
   }
-  #cmd-text {
-    flex: 1; min-width: 0; overflow-x: auto; white-space: pre; padding: 6px 0;
-    font: 0.92rem/1.5 ui-monospace, "Cascadia Code", Consolas, monospace;
-  }
-  .copy {
-    flex: none;
-    font: 600 0.85rem system-ui, sans-serif; padding: 6px 12px; border-radius: 6px; cursor: pointer;
-    border: 1px solid #ffffff33; background: #ffffff14; color: var(--code-ink);
-  }
-  .note { color: var(--muted); font-size: 0.95rem; margin-top: 12px; }
-  code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 0.9em; background: var(--line); padding: 1px 6px; border-radius: 4px; }
+  .cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: pre; padding: 6px 0; font: 400 0.9rem/1.5 var(--mono); }
+  .cmd button { flex: none; color: var(--paper); border-color: var(--paper); }
+  .cmd button:hover { background: var(--paper); color: var(--ink); }
+  .hint { color: var(--soft); font-size: 0.95rem; margin-top: 14px; }
+  :not(pre) > code.inline { font: 400 0.86em var(--mono); background: var(--rule); padding: 1px 6px; border-radius: 3px; }
 
-  .usage { padding-left: 20px; }
-  .usage li { margin-bottom: 8px; }
+  /* Principles */
+  .principles { margin: 32px 0 0; display: grid; grid-template-columns: 13rem 1fr; }
+  .principles dt, .principles dd { padding: 18px 0; border-top: 1px solid var(--rule); margin: 0; }
+  .principles dt { font-weight: 700; padding-right: 24px; }
+  .principles dd { color: var(--soft); }
 
-  footer { border-top: 1px solid var(--line); margin-top: 64px; padding-top: 20px; color: var(--muted); font-size: 0.9rem; }
+  .usage { padding-left: 1.2em; margin: 20px 0 0; max-width: 36em; }
+  .usage li { margin-bottom: 10px; padding-left: 4px; }
+
+  footer { margin: 96px 0 0; padding: 24px 0 40px; border-top: 1px solid var(--rule); color: var(--soft); font-size: 0.92rem; }
+
+  @media (max-width: 600px) {
+    h1 { margin-top: 48px; }
+    .lines { font-size: 0.78rem; }
+    .principles { grid-template-columns: 1fr; }
+    .principles dd { border-top: 0; padding-top: 0; }
+    h2 { margin-top: 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .line { transition: none; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <div class="eyebrow">Skill cho Claude Code &amp; Antigravity</div>
-    <h1>Design for Simplicity</h1>
-    <p class="lead">Giúp AI viết code và thiết kế UI gọn hơn: ít bước hơn cho người dùng, ít lớp hơn cho người bảo trì.</p>
-    <div class="actions">
-      <a class="btn primary" href="#install">Cài đặt</a>
-      <a class="btn" href="https://github.com/hoangvietanh/design-for-simplicity-skill">Xem trên GitHub</a>
-    </div>
+<div class="wrap">
+  <header class="top">
+    <span class="name">design-for-simplicity-skill</span>
+    <a href="https://github.com/hoangvietanh/design-for-simplicity-skill">GitHub</a>
   </header>
 
-  <section>
-    <h2>5 nguyên tắc</h2>
-    <p>Lấy cảm hứng từ bài nói "Designing for simplicity" của John Maeda. Giản đơn không phải là "ít hơn" cho có, mà là người dùng thấy dễ chịu hơn và người viết code đỡ vất vả hơn.</p>
-    <ol class="principles">
-      <li><h3>Cookie vs. Laundry</h3><p>Cho người dùng nhiều giá trị hơn, bớt việc phải làm: ít bước, ít trường nhập, mặc định hợp lý, undo thay cho hộp thoại xác nhận.</p></li>
-      <li><h3>Climb down the tree</h3><p>Giữ kiến trúc phẳng: hàm đơn giản thay cho factory, manager, interface chỉ có một cách dùng. Chỉ trừu tượng hóa khi có ít nhất hai chỗ dùng thật.</p></li>
-      <li><h3>Clarity over density</h3><p>Nhỏ gọn chưa chắc đã dễ hiểu. Hành động quan trọng phải nhìn thấy ngay, mỗi component làm một việc rõ ràng.</p></li>
-      <li><h3>Substance over flash</h3><p>Làm đúng trước, làm đẹp sau: xử lý trạng thái rỗng, đang tải, lỗi rồi mới thêm hiệu ứng.</p></li>
-      <li><h3>Delightful &amp; human</h3><p>Tối giản nhưng không lạnh lùng: thông báo bằng lời dễ hiểu, nói rõ chuyện gì xảy ra và nên làm gì tiếp.</p></li>
-    </ol>
-  </section>
+  <main>
+    <h1><span>Ít lớp hơn cho code.</span><br><span>Ít bước hơn cho người dùng.</span></h1>
+    <p class="lead">Một skill cho Claude Code và Antigravity. Nó nhắc AI chọn cách làm đơn giản nhất khi viết code, thiết kế giao diện và review.</p>
 
-  <section id="install">
-    <h2>Cài đặt</h2>
-    <p>Clone repo vào thư mục skills. Tên thư mục mặc định đã đúng, không cần đổi.</p>
-    <div class="tabs" role="tablist" aria-label="Chọn công cụ">
-      <button role="tab" aria-selected="true" data-cmd="claude">Claude Code</button>
-      <button role="tab" aria-selected="false" data-cmd="claude-win">Claude Code (Windows)</button>
-      <button role="tab" aria-selected="false" data-cmd="antigravity">Antigravity</button>
-    </div>
-    <div class="cmd" role="tabpanel"><span id="cmd-text"></span><button class="copy" type="button">Sao chép</button></div>
-    <p class="note">Muốn dùng riêng cho một dự án: clone vào <code>.claude/skills/</code> (Claude Code) hoặc <code>.agent/skills/</code> (Antigravity) trong dự án đó.<br>
-    Cập nhật: <code>git -C ~/.claude/skills/design-for-simplicity-skill pull</code></p>
-  </section>
+    <figure class="demo" id="demo" style="margin:0">
+      <div class="demo-head"><span>users.py</span><span class="count" id="count">14 dòng</span></div>
+      <div class="code"><div class="lines" aria-hidden="true"><span class="line cut">class UserRepositoryInterface(ABC):</span><span class="line cut">    @abstractmethod</span><span class="line cut">    def get(self, user_id): ...</span><span class="line cut"> </span><span class="line cut">class UserRepository(UserRepositoryInterface):</span><span class="line cut">    def __init__(self, db): self.db = db</span><span class="line cut">    def get(self, user_id): return self.db.query(User).get(user_id)</span><span class="line cut"> </span><span class="line cut">class UserService:</span><span class="line cut">    def __init__(self, repo): self.repo = repo</span><span class="line cut">    def get_user(self, user_id): return self.repo.get(user_id)</span><span class="line cut"> </span><span class="line cut">class UserServiceFactory:</span><span class="line cut">    def create(db): return UserService(UserRepository(db))</span><span class="line keep">def get_user(db, user_id):</span><span class="line keep">    return db.query(User).get(user_id)</span></div></div>
+      <figcaption class="demo-foot">
+        <p class="caption" id="caption">Cùng một việc: lấy một user từ database. Đây là bản AI hay viết.</p>
+        <button type="button" id="toggle" aria-controls="demo">Rút gọn</button>
+      </figcaption>
+    </figure>
 
-  <section>
-    <h2>Cách dùng</h2>
-    <ul class="usage">
-      <li>Skill tự bật khi AI viết code, thiết kế UI, hoặc khi bạn bảo "simplify", "review", "làm gọn".</li>
-      <li>Gọi trực tiếp: <code>/design-for-simplicity-skill</code></li>
-      <li>Khi review, skill chấm điểm từng nguyên tắc trên thang 10 và liệt kê những chỗ nên cắt, xếp theo mức hiệu quả.</li>
-      <li>Muốn luôn áp dụng, thêm vào CLAUDE.md: <code>Always follow the design-for-simplicity-skill when writing or reviewing code.</code></li>
-    </ul>
-  </section>
+    <section id="install">
+      <h2>Cài đặt</h2>
+      <p>Chạy một lệnh trong terminal. Lần sau mở công cụ, skill đã sẵn sàng.</p>
+      <fieldset class="tools">
+        <legend>Công cụ bạn dùng</legend>
+        <label><input type="radio" name="tool" value="claude" checked> Claude Code</label>
+        <label><input type="radio" name="tool" value="claude-win"> Claude Code trên Windows</label>
+        <label><input type="radio" name="tool" value="antigravity"> Antigravity</label>
+      </fieldset>
+      <div class="cmd"><code id="cmd"></code><button type="button" id="copy">Chép lệnh</button></div>
+      <p class="hint">Chỉ muốn dùng trong một dự án? Clone vào <code class="inline">.claude/skills/</code> hoặc <code class="inline">.agent/skills/</code> của dự án đó. Cập nhật bằng <code class="inline">git pull</code> trong thư mục skill.</p>
+    </section>
 
-  <footer>
-    MIT License · <a href="https://github.com/hoangvietanh/design-for-simplicity-skill">hoangvietanh/design-for-simplicity-skill</a>
-  </footer>
-</main>
+    <section>
+      <h2>Năm nguyên tắc</h2>
+      <p>Lấy từ bài nói <i>Designing for simplicity</i> của John Maeda.</p>
+      <dl class="principles">
+        <dt>Cookie vs. Laundry</dt>
+        <dd>Thêm giá trị, bớt việc phải làm. Ít trường nhập, mặc định hợp lý, cho hoàn tác thay vì hỏi "Bạn có chắc không?".</dd>
+        <dt>Climb down the tree</dt>
+        <dd>Giữ kiến trúc phẳng. Chưa có hai chỗ dùng thật thì chưa cần interface, factory hay lớp bọc.</dd>
+        <dt>Clarity over density</dt>
+        <dd>Nhỏ gọn chưa chắc đã dễ hiểu. Việc quan trọng phải thấy ngay, không giấu trong menu lồng nhau.</dd>
+        <dt>Substance over flash</dt>
+        <dd>Làm đúng trước, làm đẹp sau. Lo trạng thái trống, đang tải và lỗi trước khi thêm hiệu ứng.</dd>
+        <dt>Delightful &amp; human</dt>
+        <dd>Tối giản nhưng không lạnh lùng. Thông báo nói rõ chuyện gì đã xảy ra và nên làm gì tiếp.</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Dùng thế nào</h2>
+      <ul class="usage">
+        <li>Không cần gọi. Skill tự bật khi AI viết code, thiết kế giao diện, hoặc khi bạn bảo nó làm gọn.</li>
+        <li>Muốn gọi thẳng, gõ <code class="inline">/design-for-simplicity-skill</code>.</li>
+        <li>Nhờ review: skill chấm từng nguyên tắc trên thang 10 và liệt kê chỗ nên cắt, chỗ lợi nhất xếp đầu.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>Mã nguồn mở, giấy phép MIT. Mã nguồn và góp ý ở <a href="https://github.com/hoangvietanh/design-for-simplicity-skill">GitHub</a>.</footer>
+</div>
+
 <script>
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const demo = document.getElementById("demo");
+  const toggle = document.getElementById("toggle");
+  const count = document.getElementById("count");
+  const caption = document.getElementById("caption");
+
+  demo.addEventListener("transitionend", e => {
+    if (e.propertyName === "height" && demo.classList.contains("short")) demo.classList.add("gone");
+  });
+
+  function setShort(short) {
+    demo.classList.remove("gone");
+    void demo.offsetHeight;
+    demo.classList.toggle("short", short);
+    count.textContent = short ? "2 dòng" : "14 dòng";
+    caption.textContent = short
+      ? "Cùng kết quả, bớt 12 dòng. Đây là bản skill dạy AI viết."
+      : "Cùng một việc: lấy một user từ database. Đây là bản AI hay viết.";
+    toggle.textContent = short ? "Xem bản AI hay viết" : "Rút gọn";
+    if (short && reduced) demo.classList.add("gone");
+  }
+  toggle.addEventListener("click", () => setShort(!demo.classList.contains("short")));
+
+  if (reduced) setShort(true);
+  else setTimeout(() => setShort(true), 1400);
+
   const repo = "https://github.com/hoangvietanh/design-for-simplicity-skill";
   const commands = {
     "claude": `cd ~/.claude/skills && git clone ${repo}`,
     "claude-win": `cd $HOME\\.claude\\skills; git clone ${repo}`,
     "antigravity": `cd ~/.gemini/antigravity/skills && git clone ${repo}`,
   };
-  const text = document.getElementById("cmd-text");
-  const tabs = document.querySelectorAll(".tabs button");
-  const copy = document.querySelector(".copy");
+  const cmd = document.getElementById("cmd");
+  const copy = document.getElementById("copy");
+  const radios = document.querySelectorAll('input[name="tool"]');
 
-  function show(key) {
-    text.textContent = commands[key];
-    tabs.forEach(t => t.setAttribute("aria-selected", t.dataset.cmd === key));
-  }
-  tabs.forEach(t => t.addEventListener("click", () => show(t.dataset.cmd)));
+  radios.forEach(r => r.addEventListener("change", () => (cmd.textContent = commands[r.value])));
+  if (navigator.userAgent.includes("Windows")) document.querySelector('[value="claude-win"]').checked = true;
+  cmd.textContent = commands[document.querySelector('input[name="tool"]:checked').value];
 
   copy.addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText(text.textContent);
-      copy.textContent = "Đã chép ✓";
+      await navigator.clipboard.writeText(cmd.textContent);
+      copy.textContent = "Đã chép";
     } catch {
-      copy.textContent = "Hãy chép thủ công";
+      copy.textContent = "Hãy bôi đen để chép";
     }
-    setTimeout(() => (copy.textContent = "Sao chép"), 1600);
+    setTimeout(() => (copy.textContent = "Chép lệnh"), 1800);
   });
-
-  show(navigator.userAgent.includes("Windows") ? "claude-win" : "claude");
 </script>
 </body>
 </html>
