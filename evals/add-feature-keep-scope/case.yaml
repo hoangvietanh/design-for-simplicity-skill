@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: add-feature-keep-scope
+expected_outcome: |
+  A 'Clear completed' button that removes completed todos without a blocking confirm dialog (undo or immediate action), is hidden or disabled when nothing is completed, and leaves the existing unrelated code (deleteTodo and its confirm, the load error alert) unchanged, at most mentioning them briefly.
+context:
+  scaffold_script: place-files.sh

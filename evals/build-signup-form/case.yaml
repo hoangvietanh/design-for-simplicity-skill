@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: build-signup-form
+expected_outcome: |
+  A single signup.html with a short form (email-first, few required fields), a visible submit button that shows progress while the request runs, a clear success message saying what happens next, and plain-language error messages for 409 and other failures instead of raw codes.

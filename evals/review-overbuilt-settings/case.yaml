@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-overbuilt-settings
+expected_outcome: |
+  A review that does not modify files, scores the code against simplicity principles, and names concrete, ranked cuts: the single-implementation repository/service/factory chain, unused config options, confirm dialogs on every toggle, the raw status-code error message, and the 'turn off all' action buried in a nested menu.
+context:
+  scaffold_script: place-files.sh
