@@ -47,6 +47,7 @@
     padding-top: 28px; font-weight: 500; font-size: 0.94rem;
   }
   .top .name { font-weight: 700; }
+  .top .links { display: flex; gap: 20px; }
 
   h1 {
     font-weight: 800; font-size: clamp(2.2rem, 6.6vw, 3.1rem);
@@ -123,6 +124,9 @@
   .principles dt { font-weight: 700; padding-right: 24px; }
   .principles dd { color: var(--soft); }
 
+  .why { list-style: none; padding: 0; margin: 28px 0 0; max-width: 38em; }
+  .why li { padding: 18px 0; border-top: 1px solid var(--rule); color: var(--soft); }
+  .why strong { display: block; color: var(--ink); font-weight: 700; margin-bottom: 4px; }
   .usage { padding-left: 1.2em; margin: 20px 0 0; max-width: 36em; }
   .usage li { margin-bottom: 10px; padding-left: 4px; }
 
@@ -144,7 +148,7 @@
 <div class="wrap">
   <header class="top">
     <span class="name">design-for-simplicity-skill</span>
-    <a href="https://github.com/hoangvietanh/design-for-simplicity-skill">GitHub</a>
+    <nav class="links"><a href="#install">Install</a><a href="https://github.com/hoangvietanh/design-for-simplicity-skill">GitHub</a></nav>
   </header>
 
   <main>
@@ -159,6 +163,40 @@
         <button type="button" id="toggle" aria-controls="demo">Simplify</button>
       </figcaption>
     </figure>
+
+    <section id="maeda">
+      <h2>Where the ideas come from</h2>
+      <p>John Maeda is a designer and computer scientist. He taught at the MIT Media Lab, wrote <i>The Laws of Simplicity</i>, and later led the Rhode Island School of Design. In his 2007 TED talk, <a href="https://www.ted.com/talks/john_maeda_designing_for_simplicity"><i>Designing for simplicity</i></a>, he argues that simplicity is not about having less. It is about giving people more of what they came for and less of what they have to put up with.</p>
+      <p>His examples come from everyday life, not software. Children pick the bigger cookie and the smaller pile of laundry. A car is huge but easy to drive, while a pocket camera is tiny and confusing. A sky with many colors beats a flat 41% gray. This skill turns those ideas into rules an AI can follow while it writes code.</p>
+    </section>
+
+    <section id="why">
+      <h2>Why simplicity starts in the code</h2>
+      <p>Maeda talks about what people see and touch, so why bring his ideas into architecture? Because users meet the shape of the code sooner or later, and simplicity left out at the start is hard to add at the end.</p>
+      <ul class="why">
+        <li><strong>Every option in the code becomes a choice for the user.</strong> A config flag, a mode or a parameter added just in case tends to surface as a setting, a checkbox or a form field. Fewer options in the code mean fewer decisions on the screen.</li>
+        <li><strong>Interfaces mirror the structure behind them.</strong> When code is split into many layers and services, menus and flows tend to follow the same seams. A flat, direct design makes a short, direct flow easier to build.</li>
+        <li><strong>Complex code makes simple changes expensive.</strong> Removing a step, adding undo or rewriting an error message should each be a small edit. Behind five layers of indirection it becomes a project, so the friction stays.</li>
+        <li><strong>AI adds layers by default.</strong> Coding agents reach for interfaces, factories and extra dependencies because they look thorough. The skill pushes back while the code is being written, when cutting is still cheap.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Five principles</h2>
+      <p>Each one covers both sides: what the user sees, and the code behind it.</p>
+      <dl class="principles">
+        <dt>Cookie vs. Laundry</dt>
+        <dd>More value, less toil. Fewer fields, sensible defaults, and undo instead of "Are you sure?".</dd>
+        <dt>Climb down the tree</dt>
+        <dd>Keep the architecture flat. No interface, factory or wrapper until there are two real uses for it.</dd>
+        <dt>Clarity over density</dt>
+        <dd>Small is not the same as simple. Important actions stay visible, not buried in nested menus.</dd>
+        <dt>Substance over flash</dt>
+        <dd>Make it work before making it pretty. Handle empty, loading and error states before adding effects.</dd>
+        <dt>Delightful &amp; human</dt>
+        <dd>Minimal, not cold. Messages say what happened and what to do next.</dd>
+      </dl>
+    </section>
 
     <section id="install">
       <h2>Install</h2>
@@ -195,23 +233,6 @@
           <p class="hint">Want it in one project only? Clone into that project's <code class="inline">.claude/skills/</code> or <code class="inline">.agent/skills/</code> instead. To update, run <code class="inline">git pull</code> in the skill folder.</p>
         </li>
       </ol>
-    </section>
-
-    <section>
-      <h2>Five principles</h2>
-      <p>Adapted from John Maeda's talk <i>Designing for simplicity</i>.</p>
-      <dl class="principles">
-        <dt>Cookie vs. Laundry</dt>
-        <dd>More value, less toil. Fewer fields, sensible defaults, and undo instead of "Are you sure?".</dd>
-        <dt>Climb down the tree</dt>
-        <dd>Keep the architecture flat. No interface, factory or wrapper until there are two real uses for it.</dd>
-        <dt>Clarity over density</dt>
-        <dd>Small is not the same as simple. Important actions stay visible, not buried in nested menus.</dd>
-        <dt>Substance over flash</dt>
-        <dd>Make it work before making it pretty. Handle empty, loading and error states before adding effects.</dd>
-        <dt>Delightful &amp; human</dt>
-        <dd>Minimal, not cold. Messages say what happened and what to do next.</dd>
-      </dl>
     </section>
 
     <section>
