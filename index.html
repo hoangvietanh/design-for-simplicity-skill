@@ -92,8 +92,9 @@
   section > p { max-width: 36em; }
 
   /* Install */
-  .tools { display: flex; flex-wrap: wrap; gap: 4px 20px; border: 0; padding: 0; margin: 20px 0 12px; }
-  .tools legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .pickers { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 24px 0 8px; }
+  .tools { display: flex; flex-wrap: wrap; gap: 4px 20px; border: 0; padding: 0; margin: 0; }
+  .tools .label { width: 100%; color: var(--soft); font-size: 0.9rem; margin-bottom: 2px; }
   .tools label { cursor: pointer; display: flex; gap: 8px; align-items: center; font-weight: 500; }
   .tools input { accent-color: var(--cobalt); width: 16px; height: 16px; margin: 0; }
   .cmd {
@@ -104,6 +105,16 @@
   .cmd button { flex: none; color: var(--paper); border-color: var(--paper); }
   .cmd button:hover { background: var(--paper); color: var(--ink); }
   .hint { color: var(--soft); font-size: 0.95rem; margin-top: 14px; }
+  .steps { list-style: none; padding: 0; margin: 8px 0 0; counter-reset: step; }
+  .steps > li { counter-increment: step; position: relative; padding: 24px 0 0 44px; }
+  .steps > li::before {
+    content: counter(step); position: absolute; left: 0; top: 24px;
+    width: 28px; height: 28px; border: 1.5px solid var(--ink); border-radius: 50%;
+    display: grid; place-items: center; font-weight: 700; font-size: 0.9rem; line-height: 1;
+  }
+  .steps h3 { font-size: 1.05rem; margin: 2px 0 6px; }
+  .steps p { margin: 0 0 12px; color: var(--soft); max-width: 36em; }
+  .steps .hint { margin: 10px 0 0; }
   :not(pre) > code.inline { font: 400 0.86em var(--mono); background: var(--rule); padding: 1px 6px; border-radius: 3px; }
 
   /* Principles */
@@ -151,15 +162,39 @@
 
     <section id="install">
       <h2>Cài đặt</h2>
-      <p>Chạy một lệnh trong terminal. Lần sau mở công cụ, skill đã sẵn sàng.</p>
-      <fieldset class="tools">
-        <legend>Công cụ bạn dùng</legend>
-        <label><input type="radio" name="tool" value="claude" checked> Claude Code</label>
-        <label><input type="radio" name="tool" value="claude-win"> Claude Code trên Windows</label>
-        <label><input type="radio" name="tool" value="antigravity"> Antigravity</label>
-      </fieldset>
-      <div class="cmd"><code id="cmd"></code><button type="button" id="copy">Chép lệnh</button></div>
-      <p class="hint">Chỉ muốn dùng trong một dự án? Clone vào <code class="inline">.claude/skills/</code> hoặc <code class="inline">.agent/skills/</code> của dự án đó. Cập nhật bằng <code class="inline">git pull</code> trong thư mục skill.</p>
+      <p>Mở terminal và chạy lần lượt các lệnh dưới đây. Chọn đúng máy và công cụ của bạn, lệnh sẽ tự đổi theo.</p>
+      <div class="pickers">
+        <fieldset class="tools">
+          <legend class="label">Máy của bạn</legend>
+          <label><input type="radio" name="os" value="win"> Windows</label>
+          <label><input type="radio" name="os" value="mac" checked> macOS</label>
+          <label><input type="radio" name="os" value="linux"> Linux</label>
+        </fieldset>
+        <fieldset class="tools">
+          <legend class="label">Công cụ</legend>
+          <label><input type="radio" name="tool" value="claude" checked> Claude Code</label>
+          <label><input type="radio" name="tool" value="antigravity"> Antigravity</label>
+        </fieldset>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Kiểm tra đã có git chưa</h3>
+          <p>Nếu thấy dòng kiểu <code class="inline">git version 2.47.0</code> là máy đã có git, bỏ qua bước 2.</p>
+          <div class="cmd"><code>git --version</code><button type="button" class="copy">Chép lệnh</button></div>
+        </li>
+        <li>
+          <h3>Chưa có thì cài git</h3>
+          <p id="git-note"></p>
+          <div class="cmd"><code id="git-cmd"></code><button type="button" class="copy">Chép lệnh</button></div>
+          <p class="hint">Cài xong, đóng terminal và mở lại, rồi chạy lại lệnh ở bước 1 để chắc chắn. Không cài được bằng lệnh? Tải bộ cài ở <a href="https://git-scm.com/downloads">git-scm.com</a>.</p>
+        </li>
+        <li>
+          <h3>Cài skill</h3>
+          <p>Lần sau mở công cụ, skill đã sẵn sàng.</p>
+          <div class="cmd"><code id="cmd"></code><button type="button" class="copy">Chép lệnh</button></div>
+          <p class="hint">Chỉ muốn dùng trong một dự án? Clone vào <code class="inline">.claude/skills/</code> hoặc <code class="inline">.agent/skills/</code> của dự án đó. Cập nhật bằng <code class="inline">git pull</code> trong thư mục skill.</p>
+        </li>
+      </ol>
     </section>
 
     <section>
@@ -220,28 +255,43 @@
   else setTimeout(() => setShort(true), 1400);
 
   const repo = "https://github.com/hoangvietanh/design-for-simplicity-skill";
-  const commands = {
-    "claude": `cd ~/.claude/skills && git clone ${repo}`,
-    "claude-win": `cd $HOME\\.claude\\skills; git clone ${repo}`,
-    "antigravity": `cd ~/.gemini/antigravity/skills && git clone ${repo}`,
+  const name = "design-for-simplicity-skill";
+  const gitInstall = {
+    win: ["winget install --id Git.Git -e --source winget", "Windows 10 và 11 có sẵn winget. Lệnh này tải và cài bản git chính thức."],
+    mac: ["xcode-select --install", "Một hộp thoại sẽ hiện ra, bấm Install. Bộ công cụ này của Apple có kèm git."],
+    linux: ["sudo apt install git", "Dùng cho Ubuntu và Debian. Fedora thì chạy sudo dnf install git."],
   };
-  const cmd = document.getElementById("cmd");
-  const copy = document.getElementById("copy");
-  const radios = document.querySelectorAll('input[name="tool"]');
+  const skillDir = {
+    claude: { win: String.raw`$HOME\.claude\skills`, unix: "~/.claude/skills" },
+    antigravity: { win: String.raw`$HOME\.gemini\antigravity\skills`, unix: "~/.gemini/antigravity/skills" },
+  };
 
-  radios.forEach(r => r.addEventListener("change", () => (cmd.textContent = commands[r.value])));
-  if (navigator.userAgent.includes("Windows")) document.querySelector('[value="claude-win"]').checked = true;
-  cmd.textContent = commands[document.querySelector('input[name="tool"]:checked').value];
+  const picked = group => document.querySelector(`input[name="${group}"]:checked`).value;
+  function render() {
+    const os = picked("os"), tool = picked("tool");
+    const [gitCmd, note] = gitInstall[os];
+    document.getElementById("git-cmd").textContent = gitCmd;
+    document.getElementById("git-note").textContent = note;
+    const dir = os === "win" ? skillDir[tool].win + "\\" + name : `${skillDir[tool].unix}/${name}`;
+    document.getElementById("cmd").textContent = `git clone ${repo} ${dir}`;
+  }
 
-  copy.addEventListener("click", async () => {
+  const ua = navigator.userAgent;
+  const os = ua.includes("Windows") ? "win" : /Mac/.test(ua) ? "mac" : /Linux|X11/.test(ua) ? "linux" : "mac";
+  document.querySelector(`input[name="os"][value="${os}"]`).checked = true;
+  document.querySelectorAll('input[name="os"], input[name="tool"]').forEach(r => r.addEventListener("change", render));
+  render();
+
+  document.querySelectorAll(".cmd .copy").forEach(btn => btn.addEventListener("click", async () => {
+    const text = btn.previousElementSibling.textContent;
     try {
-      await navigator.clipboard.writeText(cmd.textContent);
-      copy.textContent = "Đã chép";
+      await navigator.clipboard.writeText(text);
+      btn.textContent = "Đã chép";
     } catch {
-      copy.textContent = "Hãy bôi đen để chép";
+      btn.textContent = "Hãy bôi đen để chép";
     }
-    setTimeout(() => (copy.textContent = "Chép lệnh"), 1800);
-  });
+    setTimeout(() => (btn.textContent = "Chép lệnh"), 1800);
+  }));
 </script>
 </body>
 </html>
