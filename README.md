@@ -43,10 +43,10 @@ For one project only: clone into that project's `.claude/skills/` (Claude Code) 
 **Update:** `git -C ~/.claude/skills/design-for-simplicity-skill pull`
 
 ## Usage
-- The skill turns on by itself when the agent writes code or designs UI, or when you ask it to "simplify", "review" or "clean up".
+- The skill turns on by itself when the agent builds or changes something users see (screens, forms, flows, messages), or when you ask it to "simplify", "review" or "clean up". It stays out of backend-only and scripting work, where Claude Code's own defaults already avoid over-engineering.
 - Call it directly: `/design-for-simplicity-skill`, or "Use the design-for-simplicity-skill to review src/features/report".
-- To always apply it, add one line to CLAUDE.md or your Antigravity rules:
-  `Always follow the design-for-simplicity-skill when writing or reviewing code.`
+- To make it the default for user-facing work, add one line to CLAUDE.md or your Antigravity rules:
+  `Follow the design-for-simplicity-skill when building or reviewing user-facing features.`
 
 ## License
 [MIT](LICENSE)

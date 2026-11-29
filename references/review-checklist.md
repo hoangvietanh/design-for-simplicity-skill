@@ -50,7 +50,7 @@ Then ask which cuts to apply, unless the user already asked you to apply them.
 
 ## 4. Substance over flash (reliability)
 - [ ] Empty state, loading state, error state for each data view.
-- [ ] Edge cases: empty input, very long input, slow network, offline, duplicates, permissions.
+- [ ] Edge cases users can actually reach (empty or very long input, slow network, offline, duplicates, permissions). Flag defensive code for cases that cannot happen as bloat.
 - [ ] Validation with clear messages next to the field.
 - [ ] Animations or effects that delay the user or mask slow responses.
 - [ ] Tests or at least a manual check for the core path.
