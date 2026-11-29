@@ -43,6 +43,7 @@ A car is big but intuitive; a pocket camera is small but confusing. Hiding featu
 A sky with many colors beats a flat 41% gray. In tech, the T (Technology) tends to overpower the H (Humanity).
 - Minimal does not mean cold: plain-language copy, helpful empty states, small touches of warmth without clutter.
 - Messages say what happened and what to do next. No raw error codes or stack traces in the UI.
+- Server and exception text is written for developers and may be missing, technical or vague, so it should not be the whole message. Map the errors you know (such as "already exists" or invalid input) to plain wording, and give everything else your own message with a next step, such as "Please try again". Add the server's text as a detail if it helps, never on its own.
 - Technology adapts to people: forgiving inputs, accessible by default (labels, contrast, keyboard, focus).
 
 ## How to apply
