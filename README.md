@@ -42,6 +42,16 @@ For one project only: clone into that project's `.claude/skills/` (Claude Code) 
 
 **Update:** `git -C ~/.claude/skills/design-for-simplicity-skill pull`
 
+**Turn it off in one project** (keeps it installed everywhere else). In Claude Code, add this to the project's `.claude/settings.local.json` (just you) or `.claude/settings.json` (whole team):
+```json
+{
+  "skillOverrides": {
+    "design-for-simplicity-skill": "off"
+  }
+}
+```
+Or run `/skills` in that project, highlight the skill, press Space until it shows off, then Esc. Open a new session and check `/skills` to confirm. See [Claude Code skills docs](https://code.claude.com/docs/en/skills). Antigravity has no documented per-project switch; add a workspace rule such as `Do not use the design-for-simplicity-skill in this project.` (an instruction, not a hard switch).
+
 **Remove:** delete the skill folder, then open a new session.
 
 macOS/Linux:

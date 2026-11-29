@@ -271,6 +271,17 @@
           <p class="hint">Want it in one project only? Clone into that project's <code class="inline">.claude/skills/</code> or <code class="inline">.agent/skills/</code> instead. To update, run <code class="inline">git pull</code> in the skill folder.</p>
         </li>
       </ol>
+      <div class="remove" id="disable">
+        <h3>Turn it off in one project</h3>
+        <p>Keep the skill installed but stop it in a single project. In Claude Code, add this to the project's <code class="inline">.claude/settings.local.json</code> (just for you) or <code class="inline">.claude/settings.json</code> (for everyone on the project):</p>
+        <div class="cmd"><code>{
+  "skillOverrides": {
+    "design-for-simplicity-skill": "off"
+  }
+}</code><button type="button" class="copy">Copy</button></div>
+        <p class="hint">Or run <code class="inline">/skills</code> in that project, highlight the skill, press Space until it shows off, then Esc to save. Open a new session and check <code class="inline">/skills</code> to confirm it is off. To turn it back on, delete the entry or set it to <code class="inline">"on"</code>.</p>
+        <p class="hint">Antigravity has no documented per-project switch. Add a line to that workspace's rules instead, such as <code class="inline">Do not use the design-for-simplicity-skill in this project.</code> It works as an instruction to the agent, not a hard switch.</p>
+      </div>
       <div class="remove" id="remove">
         <h3>Remove the skill</h3>
         <p>Delete the skill folder. Open a new session afterwards so your tool stops loading it.</p>
