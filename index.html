@@ -241,9 +241,18 @@
     <section>
       <h2>How to use it</h2>
       <ul class="usage">
-        <li>No need to call it. The skill turns on when AI builds something users see, like screens, forms, flows and messages, or when you ask it to simplify. Backend-only work is left to Claude Code's own defaults.</li>
+        <li>No need to call it. The skill turns on when AI builds something users see, like screens, forms, flows and messages, or when you ask it to simplify. Backend-only work is left to your agent's own defaults.</li>
         <li>To call it directly, type <code class="inline">/design-for-simplicity-skill</code>.</li>
         <li>Ask for a review: the skill scores each principle for a total out of 10 and lists what to cut, biggest win first.</li>
+      </ul>
+    </section>
+
+    <section id="scope">
+      <h2>Scope and compatibility</h2>
+      <ul class="usage">
+        <li>It is plain Markdown guidance. No scripts, hooks or settings, so it cannot change what your agent is allowed to do.</li>
+        <li>It covers what users do, see and read, plus reviews. It leaves backend-only work, code the agent did not touch, and your stack, tests and git workflow alone.</li>
+        <li>It adds to Claude Code, Antigravity and similar agents instead of repeating their rules. If instructions disagree, your request comes first, then your project rules, then this skill.</li>
       </ul>
     </section>
   </main>

@@ -9,7 +9,9 @@ Principles adapted from John Maeda's "Designing for simplicity" (TED). Simplicit
 
 ## Scope
 
-Claude Code already avoids over-engineering by default: no features or abstractions beyond the task, small focused diffs, edits over new files. This skill does not repeat those rules. It adds the user's side, meaning what a person has to do, see and understand, plus a structured review.
+Coding agents such as Claude Code and Antigravity already avoid over-engineering by default: no features or abstractions beyond the task, small focused diffs, edits over new files. This skill does not repeat those rules. It adds the user's side, meaning what a person has to do, see and understand, plus a structured review.
+
+This skill never overrides the user's request, the project's own rules (`CLAUDE.md`, `AGENTS.md`, agent rules, design system) or the agent's built-in behavior. Where they disagree with it, follow them and mention the simpler option in one line.
 
 Apply it when the work touches what users experience. For a review, use `references/review-checklist.md`. For concrete patterns, see `references/examples.md`.
 
