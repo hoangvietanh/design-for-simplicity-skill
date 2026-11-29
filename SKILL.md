@@ -1,5 +1,5 @@
 ---
-name: design-for-simplicity
+name: design-for-simplicity-skill
 description: Apply John Maeda-inspired simplicity principles when writing, generating or reviewing code and UI. Use when building features, scaffolding projects, designing screens, refactoring, or when asked to simplify, clean up, review or "make it simpler". Cuts friction, flattens architecture, removes AI-generated bloat, and keeps the product clear and human.
 ---
 
