@@ -29,13 +29,15 @@ toast("Item deleted", { action: { label: "Undo", onClick: () => restoreItem(id) 
 
 **Before - AI-generated layers for one simple read**
 ```python
+from abc import ABC, abstractmethod
+
 class UserRepositoryInterface(ABC):
     @abstractmethod
     def get(self, user_id): ...
 
 class UserRepository(UserRepositoryInterface):
     def __init__(self, db): self.db = db
-    def get(self, user_id): return self.db.query(User).get(user_id)
+    def get(self, user_id): return self.db.get(User, user_id)
 
 class UserService:
     def __init__(self, repo: UserRepositoryInterface): self.repo = repo
@@ -48,7 +50,7 @@ class UserServiceFactory:
 **After - one function, same behavior**
 ```python
 def get_user(db, user_id):
-    return db.query(User).get(user_id)
+    return db.get(User, user_id)
 ```
 Add a layer only when a second real implementation or caller appears.
 

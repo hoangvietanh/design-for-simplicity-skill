@@ -156,8 +156,8 @@
     <p class="lead">A skill for Claude Code and Antigravity. It steers AI toward the simplest approach when it writes code, designs interfaces and reviews.</p>
 
     <figure class="demo" id="demo" style="margin:0">
-      <div class="demo-head"><span>users.py</span><span class="count" id="count">14 lines</span></div>
-      <div class="code"><div class="lines" aria-hidden="true"><span class="line cut">class UserRepositoryInterface(ABC):</span><span class="line cut">    @abstractmethod</span><span class="line cut">    def get(self, user_id): ...</span><span class="line cut"> </span><span class="line cut">class UserRepository(UserRepositoryInterface):</span><span class="line cut">    def __init__(self, db): self.db = db</span><span class="line cut">    def get(self, user_id): return self.db.query(User).get(user_id)</span><span class="line cut"> </span><span class="line cut">class UserService:</span><span class="line cut">    def __init__(self, repo): self.repo = repo</span><span class="line cut">    def get_user(self, user_id): return self.repo.get(user_id)</span><span class="line cut"> </span><span class="line cut">class UserServiceFactory:</span><span class="line cut">    def create(db): return UserService(UserRepository(db))</span><span class="line keep">def get_user(db, user_id):</span><span class="line keep">    return db.query(User).get(user_id)</span></div></div>
+      <div class="demo-head"><span>users.py</span><span class="count" id="count">17 lines</span></div>
+      <div class="code"><div class="lines" aria-hidden="true"><span class="line cut">from abc import ABC, abstractmethod</span><span class="line cut"> </span><span class="line cut">class UserRepositoryInterface(ABC):</span><span class="line cut">    @abstractmethod</span><span class="line cut">    def get(self, user_id): ...</span><span class="line cut"> </span><span class="line cut">class UserRepository(UserRepositoryInterface):</span><span class="line cut">    def __init__(self, db): self.db = db</span><span class="line cut">    def get(self, user_id): return self.db.get(User, user_id)</span><span class="line cut"> </span><span class="line cut">class UserService:</span><span class="line cut">    def __init__(self, repo): self.repo = repo</span><span class="line cut">    def get_user(self, user_id): return self.repo.get(user_id)</span><span class="line cut"> </span><span class="line cut">class UserServiceFactory:</span><span class="line cut">    @staticmethod</span><span class="line cut">    def create(db): return UserService(UserRepository(db))</span><span class="line keep">def get_user(db, user_id):</span><span class="line keep">    return db.get(User, user_id)</span></div></div>
       <figcaption class="demo-foot">
         <p class="caption" id="caption">One job: fetch a user from the database. This is what AI tends to write.</p>
         <button type="button" id="toggle" aria-controls="demo">Simplify</button>
@@ -263,9 +263,9 @@
     demo.classList.remove("gone");
     void demo.offsetHeight;
     demo.classList.toggle("short", short);
-    count.textContent = short ? "2 lines" : "14 lines";
+    count.textContent = short ? "2 lines" : "17 lines";
     caption.textContent = short
-      ? "Same result, 12 fewer lines. This is what the skill teaches AI to write."
+      ? "Same result, 15 fewer lines. This is what the skill teaches AI to write."
       : "One job: fetch a user from the database. This is what AI tends to write.";
     toggle.textContent = short ? "Show the AI version" : "Simplify";
     if (short && reduced) demo.classList.add("gone");
