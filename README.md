@@ -42,6 +42,18 @@ For one project only: clone into that project's `.claude/skills/` (Claude Code) 
 
 **Update:** `git -C ~/.claude/skills/design-for-simplicity-skill pull`
 
+**Remove:** delete the skill folder, then open a new session.
+
+macOS/Linux:
+```bash
+rm -rf ~/.claude/skills/design-for-simplicity-skill
+```
+Windows PowerShell:
+```powershell
+Remove-Item -Recurse -Force "$HOME\.claude\skills\design-for-simplicity-skill"
+```
+For Antigravity, use `.gemini/antigravity/skills` instead; for a project install, delete the folder from that project's `.claude/skills/` or `.agent/skills/`. If you added the skill to CLAUDE.md or your Antigravity rules, remove that line too.
+
 ## Usage
 - The skill turns on by itself when the agent builds or changes something users see (screens, forms, flows, messages), or when you ask it to "simplify", "review" or "clean up". It stays out of backend-only and scripting work, where the agent's own defaults already avoid over-engineering.
 - Call it directly: `/design-for-simplicity-skill`, or "Use the design-for-simplicity-skill to review src/features/report".

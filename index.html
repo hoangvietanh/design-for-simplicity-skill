@@ -117,7 +117,11 @@
   .steps p { margin: 0 0 12px; color: var(--soft); max-width: 36em; }
   .steps .hint { margin: 10px 0 0; }
   .steps .step-picker { margin: 4px 0 12px; }
-  .steps .for-os { font-size: 0.92rem; margin-bottom: 8px; }
+  .remove { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--rule); }
+  .remove h3 { font-size: 1.05rem; margin: 0 0 6px; }
+  .remove p { margin: 0 0 12px; color: var(--soft); max-width: 36em; }
+  .remove .hint { margin: 10px 0 0; }
+  .steps .for-os, .remove .for-os { font-size: 0.92rem; margin-bottom: 8px; }
   :not(pre) > code.inline { font: 400 0.86em var(--mono); background: var(--rule); padding: 1px 6px; border-radius: 3px; }
 
   /* Principles */
@@ -267,6 +271,13 @@
           <p class="hint">Want it in one project only? Clone into that project's <code class="inline">.claude/skills/</code> or <code class="inline">.agent/skills/</code> instead. To update, run <code class="inline">git pull</code> in the skill folder.</p>
         </li>
       </ol>
+      <div class="remove" id="remove">
+        <h3>Remove the skill</h3>
+        <p>Delete the skill folder. Open a new session afterwards so your tool stops loading it.</p>
+        <p class="for-os">Command for <strong id="rm-for"></strong>. <a href="#install">Change system or tool</a></p>
+        <div class="cmd"><code id="rm-cmd"></code><button type="button" class="copy">Copy</button></div>
+        <p class="hint">Installed it in one project instead? Delete <code class="inline">.claude/skills/design-for-simplicity-skill</code> or <code class="inline">.agent/skills/design-for-simplicity-skill</code> in that project. If you added the skill to CLAUDE.md or your Antigravity rules, remove that line too.</p>
+      </div>
     </section>
 
     <section>
@@ -339,6 +350,9 @@
     document.getElementById("git-note").textContent = note;
     const dir = os === "win" ? skillDir[tool].win + "\\" + name : `${skillDir[tool].unix}/${name}`;
     document.getElementById("cmd").textContent = `git clone ${repo} ${dir}`;
+    document.getElementById("rm-cmd").textContent = os === "win" ? `Remove-Item -Recurse -Force "${dir}"` : `rm -rf ${dir}`;
+    document.getElementById("rm-for").textContent =
+      `${{ win: "Windows", mac: "macOS", linux: "Linux" }[os]} with ${{ claude: "Claude Code", antigravity: "Antigravity" }[tool]}`;
   }
 
   const ua = navigator.userAgent;
