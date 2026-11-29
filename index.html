@@ -134,6 +134,15 @@
 
   footer { margin: 96px 0 0; padding: 24px 0 40px; border-top: 1px solid var(--rule); color: var(--soft); font-size: 0.92rem; }
 
+  .results { width: 100%; max-width: 38em; border-collapse: collapse; margin: 28px 0 0; font-variant-numeric: tabular-nums; }
+  .results th, .results td { text-align: left; padding: 12px 12px 12px 0; border-top: 1px solid var(--rule); vertical-align: top; }
+  .results thead th { border-top: 0; color: var(--soft); font-weight: 500; font-size: 0.9rem; }
+  .results .num { text-align: right; white-space: nowrap; padding-right: 0; padding-left: 16px; }
+  .results tbody td:first-child { color: var(--soft); }
+  .results .with { color: var(--cobalt); font-weight: 700; }
+  .results tfoot td { font-weight: 700; border-top: 1.5px solid var(--ink); }
+  .results small { display: block; color: var(--soft); font-size: 0.85rem; margin-top: 2px; }
+
   @media (max-width: 600px) {
     h1 { margin-top: 48px; }
     .lines { font-size: 0.78rem; }
@@ -198,6 +207,28 @@
         <dt>Delightful &amp; human</dt>
         <dd>Minimal, not cold. Messages say what happened and what to do next.</dd>
       </dl>
+    </section>
+
+    <section id="results">
+      <h2>Does it help?</h2>
+      <p>We gave Claude Code the same four tasks with and without the skill, three times each, and checked every result against a fixed list of what a good answer must do.</p>
+      <table class="results">
+        <thead><tr><th scope="col">Task</th><th scope="col" class="num">With skill</th><th scope="col" class="num">Without</th></tr></thead>
+        <tbody>
+          <tr><td>Review an over-built settings screen</td><td class="num with">22/24</td><td class="num">15/24</td></tr>
+          <tr><td>Add a "Clear completed" button to a todo app</td><td class="num with">14/15</td><td class="num">9/15</td></tr>
+          <tr><td>Build a newsletter signup page</td><td class="num with">18/18</td><td class="num">15/18</td></tr>
+          <tr><td>Write a backend-only CSV script<small>Checks that the skill stays out of the way</small></td><td class="num with">12/12</td><td class="num">11/12</td></tr>
+        </tbody>
+        <tfoot><tr><td>Checks passed</td><td class="num with">96%</td><td class="num">72%</td></tr></tfoot>
+      </table>
+      <ul class="why">
+        <li><strong>It finds what users would hit.</strong> Without the skill, all three reviews missed the raw "Error 500" text shown to users and the blank screen while the page loads. With it, all three caught both.</li>
+        <li><strong>It sweats the small states.</strong> Without the skill, the new "Clear completed" button stayed on screen with nothing to clear in all three runs. With it, the button was hidden or disabled every time.</li>
+        <li><strong>It does not get in the way.</strong> On the backend task it added no interface advice, extra options or layers. The only unrequested option came from a run without the skill.</li>
+        <li><strong>It costs a little more.</strong> About 4% more tokens per task, mostly from reading the skill.</li>
+      </ul>
+      <p class="hint">Four tasks with three runs each is a small sample, so read these numbers as a strong signal rather than a guarantee. The tasks and checklists are in <a href="https://github.com/hoangvietanh/design-for-simplicity-skill/tree/main/evals">evals/</a>, so you can run them yourself.</p>
     </section>
 
     <section id="install">
